@@ -5,18 +5,22 @@ A modular, customizable Android TV player application that you can brand and pub
 ## 🚀 Quick Start
 
 1. **Edit `src/whitelabel-player/build.gradle.kts`**
+
    - Change `applicationId` to your unique package name (e.g., `com.yourbrand.player.android`)
 
 2. **Edit `src/whitelabel-player/src/main/res/values/strings.xml`**
+
    - Update `APP_NAME` with your brand name
    - Update `PLAYER_URL` with your player URL
 
 3. **Replace branding assets** in `src/whitelabel-player/src/main/res/`
+
    - App icons (5 densities) - See [BRANDING.md](BRANDING.md)
    - Splash logo - `drawable/logo_splash.png` (512×512px)
    - TV banner - `drawable/banner.png` (320×180px)
 
 4. **Build your APK**
+
    ```bash
    cd src
    ./gradlew whitelabel-player:assembleRelease
@@ -48,14 +52,6 @@ A modular, customizable Android TV player application that you can brand and pub
 │           └── java/com/whitelabel/   # Minimal wrapper activities
 ```
 
-## ✨ Features
-
-- **Modular architecture** - Clean separation between core and branding
-- **Android TV optimized** - Built for Fire TV and Android TV devices
-- **WebView-based player** - Flexible content delivery
-- **Auto-start on boot** - Kiosk mode support
-- **Easy updates** - Core updates don't affect your branding
-
 ## 💻 Requirements
 
 - Android Studio (latest version)
@@ -67,17 +63,7 @@ A modular, customizable Android TV player application that you can brand and pub
 ## 🆕 Creating Your Own Brand Module
 
 Want to create a separate brand instead of customizing the example?
-
-```bash
-# Copy the whitelabel-player module
-cp -r src/whitelabel-player src/yourbrand-player
-
-# Add to settings.gradle.kts
-echo "include(':yourbrand-player')" >> src/settings.gradle.kts
-
-# Customize yourbrand-player/ with your branding
-# See CUSTOMIZATION.md for detailed steps
-```
+See [CUSTOMIZATION.md](CUSTOMIZATION.md) for detailed steps
 
 ## 🛠️ Building
 
@@ -90,6 +76,7 @@ sdk.dir=/path/to/your/Android/sdk
 ```
 
 **Common SDK locations:**
+
 - macOS: `/Users/yourusername/Library/Android/sdk`
 - Linux: `/home/yourusername/Android/Sdk`
 - Windows: `C:\\Users\\YourUsername\\AppData\\Local\\Android\\Sdk`
@@ -114,6 +101,7 @@ cd src
 ```
 
 **APK output locations:**
+
 - Debug: `src/whitelabel-player/build/outputs/apk/debug/WhiteLabelPlayer-debug-*.apk`
 - Release: `src/whitelabel-player/build/outputs/apk/release/WhiteLabelPlayer-release-*.apk`
 
@@ -137,6 +125,7 @@ cd src
 ### Verify Your Build
 
 After installing, check:
+
 - [ ] App icon appears correctly in launcher
 - [ ] Splash screen shows your logo
 - [ ] TV banner displays in Android TV launcher
@@ -202,6 +191,7 @@ cd src
 5. Submit for review
 
 **Required Assets for Play Store:**
+
 - App icon: 512×512px
 - Feature graphic: 1024×500px
 - Phone screenshots: Min 2
@@ -220,6 +210,7 @@ cd src
 5. Submit for review
 
 **Required Assets for Amazon:**
+
 - App icon: 512×512px
 - Screenshots: Min 3-10 (1920×1080px)
 - Fire TV banner: 1280×720px
@@ -236,14 +227,17 @@ cd src
 ## 🐛 Troubleshooting
 
 ### Build fails with "Configuration Error"
+
 - Verify `CLASS_WEBVIEW_ACTIVITY` in `strings.xml` matches your package name
 - Check ProGuard rules in `proguard-rules.pro`
 
 ### App won't install
+
 - Ensure `applicationId` is unique and not already published
 - Uninstall any existing version first
 
 ### Images not showing
+
 - Verify file names are exact: `icon.png`, `logo_splash.png`, `banner.png`
 - Ensure files are in correct directories
 - All files must be PNG format
