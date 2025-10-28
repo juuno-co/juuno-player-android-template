@@ -1,231 +1,263 @@
-# White Label Player - Customization Guide
+# Customization Guide
 
-This guide will help you customize the Android Player app with your own branding.
-
-## Overview
-
-This is a white-label Android TV player application that you can customize with your own branding and publish to Google Play Store or Amazon App Store under your own brand.
+Complete step-by-step guide to customizing the white-label Android TV player with your brand.
 
 ## Prerequisites
 
-- Android Studio (latest version recommended)
-- Basic understanding of file management
-- Your branding assets (logo, icons, colors)
-- A player URL where your content is hosted
+- Android Studio (latest version)
+- Android SDK 21+ installed
+- Java 17
+- Git (for cloning and updates)
+- Your branding assets ready (see [BRANDING.md](BRANDING.md))
 
-## Quick Start (5 Steps)
+## Step 1: Configure Your Brand
 
-### Step 1: Clone or Fork This Repository
+### 1.1 Application ID
 
-```bash
-git clone <this-repository-url>
-cd android-player-template
+Edit `src/whitelabel-player/build.gradle.kts`:
+
+```kotlin
+android {
+    namespace = "com.yourbrand.player.android"  // Change this
+
+    defaultConfig {
+        applicationId = "com.yourbrand.player.android"  // Change this
+        versionCode = 19
+        versionName = "1.0.19"
+        // ...
+    }
+}
 ```
 
-### Step 2: Choose Your Flavor Name
+**Important:** Your `applicationId` must be:
 
-Decide on a lowercase name for your brand (e.g., `acmesignage`, `mybrand`, `companyname`).
+- Unique across all apps in the app store
+- In reverse domain notation (e.g., `com.acme.signage.android`)
+- Never published before under a different brand
 
-For this guide, we'll use `mybrand` as an example. You can either:
+### 1.2 App Name and Player URL
 
-- **Option A**: Customize the existing `mybrand` folder directly
-- **Option B**: Copy `mybrand` to your own flavor name (e.g., `acmesignage`)
-
-```bash
-# Option B: Create your own flavor
-cp -r src/app/src/mybrand src/app/src/acmesignage
-```
-
-### Step 3: Edit Configuration File
-
-Edit the `brand-config.properties` file in your flavor directory:
-
-**Location**: `src/app/src/[yourflavor]/brand-config.properties`
-
-```properties
-# Your unique application identifier (MUST be unique in app stores)
-brand.applicationId=com.yourcompany.player.android
-
-# Your player URL (where content is loaded from)
-brand.playerUrl=https://player.yourdomain.com/
-```
-
-**IMPORTANT**:
-
-- `brand.applicationId` must be unique across all apps in the app store
-- Use reverse domain notation (e.g., `com.acme.signage.android`)
-- Never use an applicationId that's already published
-
-### Step 4: Update Branding Assets
-
-#### A. Edit App Name
-
-Edit: `src/app/src/[yourflavor]/res/values/strings.xml`
+Edit `src/whitelabel-player/src/main/res/values/strings.xml`:
 
 ```xml
-<string name="APP_NAME" translatable="false">YourBrandName</string>
+<resources>
+    <!-- Your brand name (shown in launcher, notifications) -->
+    <string name="APP_NAME" translatable="false">YourBrand Player</string>
+
+    <!-- Your player URL -->
+    <string name="PLAYER_URL" translatable="false">https://player.yourdomain.com/</string>
+
+    <!-- WebViewActivity class (update with your package) -->
+    <string name="CLASS_WEBVIEW_ACTIVITY" translatable="false">com.yourbrand.player.android.app.WebViewActivity</string>
+</resources>
 ```
 
-#### B. Update Colors
+## Step 2: Update Package Names (Optional)
 
-Edit: `src/app/src/[yourflavor]/res/values/colors.xml`
+You can optionally rename the package in the wrapper activities to match your `applicationId`.
 
-Replace the color values with your brand colors:
+**Option A: Manual Rename (Android Studio)**
+
+1. Right-click on `src/whitelabel-player/src/main/java/com/whitelabel` in Android Studio
+2. Select Refactor → Rename
+3. Change `whitelabel` to `yourbrand`
+4. Update all references
+
+**Option B: Manual File Move**
+
+```bash
+cd src/whitelabel-player/src/main/java/com
+mv whitelabel yourbrand
+```
+
+Then edit each `.kt` file to update the package declaration:
+
+`MainActivity.kt`, `WebViewActivity.kt`, `TvActivity.kt`:
+
+```kotlin
+package com.yourbrand.player.android.app  // Update this line
+
+// Rest of file stays the same
+```
+
+If you renamed the package, update the class reference in `src/whitelabel-player/src/main/res/values/strings.xml`:
 
 ```xml
-<!-- Primary brand colors -->
-<color name="colorPrimary">#YourHexColor</color>
-<color name="colorPrimaryDark">#YourHexColor</color>
-<color name="colorAccent">#YourHexColor</color>
+<resources>
+    <!-- WebViewActivity class (update with your package) -->
+    <string name="CLASS_WEBVIEW_ACTIVITY" translatable="false">com.yourbrand.player.android.app.WebViewActivity</string>
+</resources>
 ```
 
-#### C. Replace Images
+And update ProGuard rules in `src/whitelabel-player/proguard-rules.pro`:
 
-Replace the placeholder image files with your actual branding:
-
-| File Location                  | Description        | Recommended Size                   |
-| ------------------------------ | ------------------ | ---------------------------------- |
-| `res/drawable/banner.png`      | TV launcher banner | 320×180px                          |
-| `res/drawable/logo_splash.png` | Splash screen logo | 512x512px (transparent background) |
-| `res/mipmap-hdpi/icon.png`     | App icon (hdpi)    | 72x72px                            |
-| `res/mipmap-mdpi/icon.png`     | App icon (mdpi)    | 48x48px                            |
-| `res/mipmap-xhdpi/icon.png`    | App icon (xhdpi)   | 96x96px                            |
-| `res/mipmap-xxhdpi/icon.png`   | App icon (xxhdpi)  | 144x144px                          |
-| `res/mipmap-xxxhdpi/icon.png`  | App icon (xxxhdpi) | 192x192px                          |
-
-**Delete** all files starting with `REPLACE_` after you've added your images.
-
-## Building Your App
-
-### Build APK
-
-```bash
-# Build debug version (for testing)
-./gradlew assembleYourFlavorDebug
-
-# Build release version (for publishing)
-./gradlew assembleYourFlavorRelease
+```proguard
+# Keep WebViewActivity - resolved by class name string
+-keep class com.yourbrand.player.android.app.WebViewActivity { *; }
 ```
 
-Examples:
+## Step 3: Replace Branding Assets
+
+See [BRANDING.md](BRANDING.md) for detailed asset specifications.
+
+### App Icons (5 densities required)
 
 ```bash
-./gradlew assembleMyBrandDebug
-./gradlew assembleAcmesignageRelease
+cd src/whitelabel-player/src/main/res
+
+# Replace with your icons
+cp /path/to/your/icon-48.png mipmap-mdpi/icon.png
+cp /path/to/your/icon-72.png mipmap-hdpi/icon.png
+cp /path/to/your/icon-96.png mipmap-xhdpi/icon.png
+cp /path/to/your/icon-144.png mipmap-xxhdpi/icon.png
+cp /path/to/your/icon-192.png mipmap-xxxhdpi/icon.png
 ```
 
-The APK will be generated in:
-`src/app/build/outputs/apk/[flavor]/[variant]/`
-
-For example: `YourBrandPlayer-release-v19_1.0.19.apk`
-
-### Install on Device
-
-Connect your Fire TV Stick or Android TV device via ADB:
+### Splash Logo
 
 ```bash
-# Enable ADB debugging on your Fire TV (Settings > Device > Developer Options)
-# Connect to device
-adb connect <device-ip-address>
-
-# Install the app
-./gradlew installYourFlavorDebug
+# Splash screen logo (512×512px PNG with transparency)
+cp /path/to/your/splash-logo.png drawable/logo_splash.png
 ```
 
-## Publishing to App Stores
-
-### Google Play Store
-
-1. Build a signed release APK (use Android Studio's "Generate Signed Bundle/APK")
-2. Create a Google Play Developer account ($25 one-time fee)
-3. Upload your APK through the Google Play Console
-4. Fill in app details, screenshots, and descriptions
-5. Submit for review
-
-### Amazon App Store
-
-1. Build a signed release APK
-2. Create an Amazon Developer account
-3. Submit your APK through the Amazon Developer Console
-4. Fill in app details for Fire TV devices
-5. Submit for review
-
-## Getting Updates
-
-When updates are released to this template, you can pull them:
+### TV Banner
 
 ```bash
-# Add the template repository as a remote (if you forked)
+# Android TV launcher banner (320×180px PNG)
+cp /path/to/your/banner.png drawable/banner.png
+```
+
+**Tip:** Use [Icon Kitchen](https://icon.kitchen) to generate all icon densities from one source image.
+
+## Step 4: Build and Test
+
+Now that you've customized your brand, it's time to build and test!
+
+See the **🛠️ Building** section in [README.md](README.md#-building) for complete instructions on:
+
+- Setting up `local.properties` with Android SDK path
+- Build commands (clean, debug, release)
+- Installing on Fire TV or Android TV devices
+- Verification checklist
+
+**Quick build:**
+
+```bash
+cd src
+./gradlew whitelabel-player:assembleDebug
+./gradlew whitelabel-player:installDebug  # If device connected via ADB
+```
+
+## Step 5: Build Release APK
+
+Ready to publish? You need a signed release build.
+
+See the **Build Signed Release APK** section in [README.md](README.md#build-signed-release-apk) for:
+- Generating your signing keystore (one-time setup)
+- Signing via Android Studio or Gradle
+- Keystore security best practices
+
+**Quick release build:**
+```bash
+cd src
+./gradlew whitelabel-player:assembleRelease
+```
+
+## Step 6: Publish to App Stores
+
+Ready to publish your branded app!
+
+See the **📦 Publishing to App Stores** section in [README.md](README.md#-publishing-to-app-stores) for complete instructions on:
+- Google Play Store submission process and required assets
+- Amazon App Store submission process and required assets
+- App store listing preparation tips
+
+Both stores require:
+- Signed release APK (from Step 5)
+- App icon (512×512px)
+- Screenshots
+- App description and details
+
+## Advanced: Troubleshooting
+
+### Build Errors
+
+**Error:** `Unresolved reference: whitelabel`
+
+- **Fix:** You renamed the package but missed updating imports in wrapper activities
+
+**Error:** `CLASS_WEBVIEW_ACTIVITY not found`
+
+- **Fix:** Update `CLASS_WEBVIEW_ACTIVITY` in `strings.xml` to match your new package name
+
+**Error:** `Duplicate class` or `conflicting providers`
+
+- **Fix:** Ensure your `applicationId` is unique and different from any installed app
+
+### Runtime Errors
+
+**Error:** "Configuration Error" dialog on launch
+
+- **Fix:** Verify `CLASS_WEBVIEW_ACTIVITY` matches your actual class name exactly
+- Check ProGuard rules include your WebViewActivity class
+
+**Error:** Blank screen or URL not loading
+
+- **Fix:** Verify `PLAYER_URL` is correct and accessible
+- Check device internet connection
+- Review logcat for network errors
+
+### Asset Issues
+
+**Problem:** Icons appear pixelated
+
+- **Fix:** Ensure you provided all 5 density sizes (don't duplicate one size)
+
+**Problem:** Splash logo cut off or wrong size
+
+- **Fix:** Use exactly 512×512px PNG with transparency
+- Keep important content in center 80% of canvas
+
+**Problem:** TV banner text unreadable
+
+- **Fix:** Use larger text, higher contrast, test from 10 feet away
+
+## Updating Your App
+
+When core library updates are released:
+
+```bash
+# Add template repository as remote (first time only)
 git remote add template <template-repo-url>
 
-# Fetch and merge updates
+# Fetch updates
 git fetch template
-git merge template/main
 
-# Resolve any conflicts in your brand-specific files
+# Merge specific version
+git merge v1.0.20  # Or latest version tag
+
+# Resolve conflicts (usually only in build.gradle.kts, strings.xml, colors.xml)
+# Your branding files take precedence over template examples
 ```
 
-**IMPORTANT**: Never modify files in `src/app/src/main/` directly, as these are core files that receive updates. Only customize files in your flavor directory.
+**Never modify files in `src/core/`** - these receive automatic updates.
 
-## Troubleshooting
+## Best Practices
 
-### Build Fails
+1. **Version Control:** Commit after each step to track changes
+2. **Test Thoroughly:** Test on actual Fire TV hardware, not just emulators
+3. **Asset Quality:** Use high-quality source assets, optimize file sizes
+4. **Keystore Security:** Store signing keys securely, back them up
+5. **Documentation:** Document your specific customizations
+6. **Update Regularly:** Merge core library updates for bug fixes and features
 
-**Problem**: `brand-config.properties not found`
+## Need Help?
 
-- **Solution**: Make sure the file exists in `src/app/src/[yourflavor]/brand-config.properties`
-
-**Problem**: Gradle sync fails
-
-- **Solution**: Make sure your flavor is properly defined in `build.gradle.kts`
-
-### App Won't Install
-
-**Problem**: `INSTALL_FAILED_CONFLICTING_PROVIDER`
-
-- **Solution**: Uninstall any existing version of the app first
-
-**Problem**: `INSTALL_FAILED_UPDATE_INCOMPATIBLE`
-
-- **Solution**: Your `applicationId` conflicts with an existing app. Change it in `brand-config.properties`
-
-### Images Not Showing
-
-**Problem**: Banner or logo doesn't appear
-
-- **Solution**: Make sure you replaced the `REPLACE_*.png` files with actual PNG images
-- Check that file names match exactly (e.g., `banner.png`, not `Banner.png`)
-
-## Support
-
-For issues with the template or updates, please check the repository's issue tracker or documentation.
-
-## What You Can Customize
-
-✅ **Allowed**:
-
-- App name
-- Application ID
-- Player URL
-- Brand colors
-- All images (icons, logos, banners)
-- Version code and version name (in `build.gradle.kts`)
-
-❌ **Do Not Modify** (these files receive updates):
-
-- Any files in `src/app/src/main/`
-- Core logic files (Activities, Services, Utils)
-- AndroidManifest.xml (in main source set)
-- Dependencies in `build.gradle.kts`
-
-## Advanced Customization
-
-If you need to customize beyond colors/images/URLs, please consult an Android developer. Modifying core files may prevent you from receiving important updates and bug fixes.
-
-## License
-
-[Your license information here]
+- Check [BRANDING.md](BRANDING.md) for asset specifications
+- Review [README.md](README.md) for project overview
+- Search existing issues in the repository
+- Open a new issue with specific error messages and steps to reproduce
 
 ---
 
-**Need Help?** Check the documentation or contact support.
+**Ready to customize?** Start with Step 1 and work through each section carefully. Test frequently!

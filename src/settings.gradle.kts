@@ -21,4 +21,4 @@ rootProject.name = "AndroidPlayerTemplate"
 include(":core")
 
 // Example player app (customize this for your brand)
-include(":mybrand-player")
+include(":whitelabel-player")

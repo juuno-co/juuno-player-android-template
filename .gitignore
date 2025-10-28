@@ -13,5 +13,5 @@ release/
 src/core/build
 src/juuno-player/build
 src/vooly-player/build
-src/mybrand-player/build
+src/whitelabel-player/build
 src/mysignage-player/build
