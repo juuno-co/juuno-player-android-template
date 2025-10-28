@@ -1,0 +1,17 @@
+*.iml
+.gradle
+/local.properties
+.idea/
+.claude/settings.local.json
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+release/
+src/core/build
+src/juuno-player/build
+src/vooly-player/build
+src/mybrand-player/build
+src/mysignage-player/build

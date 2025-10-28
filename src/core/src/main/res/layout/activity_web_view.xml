@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/player_background"
+    android:keepScreenOn="true"
+    tools:context=".WebViewActivity">
+
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/statusContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:background="@color/boot_status_container"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:visibility="visible">
+
+        <TextView
+            android:id="@+id/versionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:background="@android:color/transparent"
+            android:padding="4dp"
+            android:contentDescription="@string/accessibility_version_info_description"
+            android:text="Version: 1.0.16\nIP: 192.168.1.100"
+            android:textColor="@color/boot_status_text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/connectionStatusLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="4dp"
+            android:contentDescription="@string/accessibility_connection_status_description"
+            android:text="Checking network connection ..."
+            android:textAlignment="textEnd"
+            android:gravity="end|center_vertical"
+            android:textColor="@color/boot_status_text"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</RelativeLayout>
