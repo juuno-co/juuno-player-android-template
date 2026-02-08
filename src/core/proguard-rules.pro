@@ -13,17 +13,18 @@
 # uses AUTO_START_SERVICE_CLASS_NAME to start the service via reflection
 -keep class co.juuno.player.android.AutoStartService { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Ignore warnings about Java 17 string concatenation optimization.
+# StringConcatFactory is a JDK internal class used by the compiler.
+-dontwarn java.lang.invoke.StringConcatFactory
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep JavaScript interface classes for WebView bridge.
+-keepclassmembers class co.juuno.player.android.JuunoBridge {
+   public *;
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Preserve line number information for debugging stack traces.
+# Critical for crash reporting (Crashlytics, Play Console, etc.).
+-keepattributes SourceFile,LineNumberTable
+
+# Hide the original source file name for security while keeping line numbers.
+-renamesourcefileattribute SourceFile

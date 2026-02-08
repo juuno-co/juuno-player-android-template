@@ -12,3 +12,14 @@ local.properties
 release/
 src/core/build
 src/whitelabel-player/build
+
+# Firebase configuration (add your own, DO NOT commit real credentials)
+**/google-services.json
+google-services.json
+**/GoogleService-Info.plist
+
+# Signing keys and credentials
+*.keystore
+*.jks
+release.properties
+.env

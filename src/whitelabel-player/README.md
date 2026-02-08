@@ -14,11 +14,10 @@ whitelabel-player/
     ├── java/com/whitelabel/              # Rename package to match your brand
     │   └── player/android/app/
     │       ├── MainActivity.kt           # Update package declaration
-    │       ├── WebViewActivity.kt        # Update package declaration
-    │       └── TvActivity.kt             # Update package declaration
+    │       └── WebViewActivity.kt        # Update package declaration
     └── res/
         ├── values/
-        │   ├── strings.xml               # APP_NAME, PLAYER_URL, CLASS_WEBVIEW_ACTIVITY
+        │   ├── strings.xml               # APP_NAME, PLAYER_URL, CLASS_WEBVIEW_ACTIVITY, CLASS_MAIN_ACTIVITY
         │   └── colors.xml                # Brand colors
         ├── drawable/
         │   ├── banner.png                # TV launcher banner (320×180px)
@@ -47,7 +46,7 @@ cd src
 
 - **Extends core library** - Inherits all player functionality from `core` module
 - **Provides branding** - Your colors, logos, app name
-- **Minimal code** - Just 3 tiny wrapper classes that extend core activities
+- **Minimal code** - Just 2 tiny wrapper classes that extend core activities
 - **Configured via resources** - Everything customizable through XML files
 
 ### What This Module Does NOT Do

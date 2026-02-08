@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "com.whitelabel.player.android"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.whitelabel.player.android"
         minSdk = 21
-        targetSdk = 34
-        versionCode = 19
-        versionName = "1.0.19"
+        targetSdk = 35
+        versionCode = 29
+        versionName = "1.0.22"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,13 +28,14 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
 
             ndk {
+                debugSymbolLevel = "FULL"
                 abiFilters += listOf("armeabi-v7a", "arm64-v8a")
             }
         }

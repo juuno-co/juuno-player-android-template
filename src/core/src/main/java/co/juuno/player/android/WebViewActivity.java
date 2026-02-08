@@ -28,7 +28,10 @@ import co.juuno.player.android.utils.NetworkStateListener;
 import co.juuno.player.android.utils.NetworkUtils;
 import co.juuno.player.android.utils.SystemPropertiesUtils;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Base WebView activity that lives in the core library module.
@@ -48,6 +51,17 @@ public class WebViewActivity extends FullScreenActivity
     private static final String TAG = "WebViewActivity";
     private static final int CONNECTIVITY_CHECK_DELAY_MS = 5000;
 
+    /** Trusted domains for URL allowlist validation. */
+    private static final Set<String> TRUSTED_DOMAINS = new HashSet<>(Arrays.asList(
+            "d.juuno.co",
+            "d.stage.juuno.co",
+            "d.mysignage.co",
+            "localhost"
+    ));
+
+    /** Trusted domain suffix for white-label subdomains. */
+    private static final String TRUSTED_DOMAIN_SUFFIX = ".mysignage.co";
+
     protected Activity activity = WebViewActivity.this;
     public KProgressHUD hud;
     private long backPressed;
@@ -55,6 +69,7 @@ public class WebViewActivity extends FullScreenActivity
     private ConnectivityService connectivityService;
     private String playerUrl = null;
     private NetworkStateListener networkStateListener;
+    private boolean bridgeAdded = false;
 
     // View references
     private WebView webView;
@@ -117,7 +132,7 @@ public class WebViewActivity extends FullScreenActivity
         }, CONNECTIVITY_CHECK_DELAY_MS);
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
+    @SuppressLint({"SetJavaScriptEnabled"})
     private void setupWebView() {
         webView.setWebViewClient(new PlayerWebViewClient());
         WebSettings webSettings = webView.getSettings();
@@ -126,27 +141,34 @@ public class WebViewActivity extends FullScreenActivity
         webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
         webSettings.setTextZoom(100);
         webSettings.setMediaPlaybackRequiresUserGesture(false);
+
+        // Security: Disable file and content access to prevent local file exfiltration.
+        webSettings.setAllowFileAccess(false);
+        webSettings.setAllowContentAccess(false);
+
         webView.setInitialScale(100);
 
-        // Get the current UserAgent
+        // Get the current UserAgent.
         String defaultUserAgent = webSettings.getUserAgentString();
 
-        // Get app name and version
+        // Get app name and version.
         String appName = SystemPropertiesUtils.getAppName(this);
         String appVersion = SystemPropertiesUtils.getAppVersion(this);
 
-        // Construct custom UserAgent
+        // Construct custom UserAgent.
         String customUserAgent = defaultUserAgent + " " + appName + "Player/" + appVersion;
         Log.d(TAG, "Custom UserAgent: " + customUserAgent);
 
-        // Add Device/SERIAL_NUMBER for players running on branded devices
+        // Add Device/SERIAL_NUMBER for players running on branded devices.
         String serialNumber = SystemPropertiesUtils.getSerialNumber();
         if (!serialNumber.isEmpty()) {
             customUserAgent += " " + appName + "Device/" + serialNumber;
         }
 
-        // Set the custom UserAgent
+        // Set the custom UserAgent.
         webSettings.setUserAgentString(customUserAgent);
+
+        // Note: JavaScript bridge is added in onPageFinished after origin validation.
     }
 
     @Override
@@ -319,19 +341,79 @@ public class WebViewActivity extends FullScreenActivity
     }
 
     /**
+     * Check if a URL is from a trusted origin.
+     *
+     * @param url The URL to validate.
+     * @return true if the URL is from a trusted domain, false otherwise.
+     */
+    private boolean isTrustedUrl(String url) {
+        if (url == null || url.isEmpty()) {
+            return false;
+        }
+
+        try {
+            Uri uri = Uri.parse(url);
+            String host = uri.getHost();
+            if (host == null) {
+                return false;
+            }
+
+            String hostLower = host.toLowerCase(java.util.Locale.ROOT);
+
+            // Check exact domain match.
+            if (TRUSTED_DOMAINS.contains(hostLower)) {
+                return true;
+            }
+
+            // Check white-label subdomain suffix (e.g., player-foo.mysignage.co).
+            if (hostLower.endsWith(TRUSTED_DOMAIN_SUFFIX)) {
+                return true;
+            }
+
+            return false;
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to parse URL for trust validation: " + url, e);
+            return false;
+        }
+    }
+
+    /**
+     * Add the JavaScript bridge to the WebView if not already added.
+     * Should only be called after origin validation.
+     */
+    @SuppressLint("AddJavascriptInterface")
+    private void addJavascriptBridgeIfNeeded() {
+        if (!bridgeAdded) {
+            webView.addJavascriptInterface(new JuunoBridge(this), JuunoBridge.BRIDGE_NAME);
+            bridgeAdded = true;
+            Log.d(TAG, "JavaScript bridge added after origin validation");
+        }
+    }
+
+    /**
      * WebViewClient for the player.
-     * Renamed from JuunoWebViewClient to be brand-agnostic.
+     * Validates URLs against trusted domain allowlist.
      */
     private class PlayerWebViewClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            view.loadUrl(url);
+            if (isTrustedUrl(url)) {
+                view.loadUrl(url);
+            } else {
+                Log.w(TAG, "Blocked navigation to untrusted URL: " + url);
+            }
             return true;
         }
 
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
+
+            // Add JavaScript bridge only after confirming we're on a trusted origin.
+            if (isTrustedUrl(url)) {
+                addJavascriptBridgeIfNeeded();
+            }
+
             hideLoadingSpinner();
             hideStatusContainer();
         }

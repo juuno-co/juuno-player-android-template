@@ -81,7 +81,18 @@ class BootReceiver : BroadcastReceiver() {
 
     private fun startAutoStartWorker(context: Context, intent: Intent) {
         AppLog.d(TAG, "startAutoStartWorker called: ${intent.action}")
-        
+
+        // Thread-safe WorkManager initialization
+        synchronized(BootReceiver::class.java) {
+            if (!WorkManager.isInitialized()) {
+                AppLog.d(TAG, "Initializing WorkManager manually")
+                val config = androidx.work.Configuration.Builder()
+                    .setMinimumLoggingLevel(android.util.Log.INFO)
+                    .build()
+                WorkManager.initialize(context, config)
+            }
+        }
+
         val workRequest = OneTimeWorkRequestBuilder<AutoStartWorker>()
             .setInitialDelay(2, TimeUnit.SECONDS)
             .addTag("AutoStartWorker")

@@ -13,7 +13,7 @@ object IntentUtils {
      * Creates an Intent for a dynamically loaded activity class.
      *
      * @param context The context to create the Intent from
-     * @param className Fully qualified class name (e.g., "co.juuno.player.android.TvActivity")
+     * @param className Fully qualified class name (e.g., "co.juuno.player.android.app.MainActivity")
      * @return Intent for the specified class, or null if class not found
      */
     fun createIntent(context: Context, className: String): Intent? {

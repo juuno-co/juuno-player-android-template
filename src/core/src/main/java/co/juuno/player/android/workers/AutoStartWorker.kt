@@ -23,32 +23,32 @@ class AutoStartWorker(
         return try {
             AppLog.d(TAG, "AutoStartWorker started")
 
-            val tvActivityClass = applicationContext.getString(R.string.CLASS_TV_ACTIVITY)
-            AppLog.d(TAG, "Creating intent for TvActivity: $tvActivityClass")
+            val mainActivityClass = applicationContext.getString(R.string.CLASS_MAIN_ACTIVITY)
+            AppLog.d(TAG, "Creating intent for MainActivity: $mainActivityClass")
 
-            val intent = IntentUtils.createIntent(applicationContext, tvActivityClass)?.apply {
+            val intent = IntentUtils.createIntent(applicationContext, mainActivityClass)?.apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 putExtra("START_FROM_WORKER", true)
             } ?: run {
-                AppLog.e(TAG, "Failed to create intent for TvActivity: $tvActivityClass")
+                AppLog.e(TAG, "Failed to create intent for MainActivity: $mainActivityClass")
                 return Result.failure()
             }
-            
+
             val pendingIntent = PendingIntent.getActivity(
                 applicationContext,
                 0,
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            
-            AppLog.d(TAG, "Starting TvActivity from Worker using PendingIntent")
+
+            AppLog.d(TAG, "Starting MainActivity from Worker using PendingIntent")
             pendingIntent.send()
-            AppLog.d(TAG, "TvActivity PendingIntent sent successfully from Worker")
-            
+            AppLog.d(TAG, "MainActivity PendingIntent sent successfully from Worker")
+
             Result.success()
         } catch (e: Exception) {
-            AppLog.e(TAG, "Failed to start TvActivity from Worker", e)
+            AppLog.e(TAG, "Failed to start MainActivity from Worker", e)
             Result.failure()
         }
     }

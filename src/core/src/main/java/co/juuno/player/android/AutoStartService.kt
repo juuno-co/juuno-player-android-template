@@ -15,7 +15,7 @@ import co.juuno.player.android.utils.IntentUtils
  * It is launched by BootReceiver when the device is booted.
  *
  * Note: This service lives in the core library module and launches the
- * app-specific TvActivity via class name resolution from string resources.
+ * app-specific MainActivity via class name resolution from string resources.
  */
 class AutoStartService : Service() {
     companion object {
@@ -47,18 +47,18 @@ class AutoStartService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         AppLog.d(TAG, "onStartCommand called")
-        launchTvActivity()
+        launchMainActivity()
         return START_STICKY
     }
 
-    private fun launchTvActivity() {
-        val tvActivityClass = getString(R.string.CLASS_TV_ACTIVITY)
-        AppLog.d(TAG, "Starting TvActivity: $tvActivityClass")
-        if (!IntentUtils.launchActivity(this, tvActivityClass) { intent ->
+    private fun launchMainActivity() {
+        val mainActivityClass = getString(R.string.CLASS_MAIN_ACTIVITY)
+        AppLog.d(TAG, "Starting MainActivity: $mainActivityClass")
+        if (!IntentUtils.launchActivity(this, mainActivityClass) { intent ->
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             intent.putExtra("START_FROM_SERVICE", true)
         }) {
-            AppLog.w(TAG, "Failed to launch TvActivity")
+            AppLog.w(TAG, "Failed to launch MainActivity")
         }
     }
 
@@ -69,9 +69,9 @@ class AutoStartService : Service() {
             "auto_start_service"
         }
 
-        val tvActivityClass = getString(R.string.CLASS_TV_ACTIVITY)
+        val mainActivityClass = getString(R.string.CLASS_MAIN_ACTIVITY)
         val notificationIntent =
-            IntentUtils.createIntent(this, tvActivityClass)
+            IntentUtils.createIntent(this, mainActivityClass)
                 ?: packageManager.getLaunchIntentForPackage(packageName)
                 ?: Intent().apply { addCategory(Intent.CATEGORY_DEFAULT) }
 

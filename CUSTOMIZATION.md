@@ -72,7 +72,7 @@ mv whitelabel yourbrand
 
 Then edit each `.kt` file to update the package declaration:
 
-`MainActivity.kt`, `WebViewActivity.kt`, `TvActivity.kt`:
+`MainActivity.kt`, `WebViewActivity.kt`:
 
 ```kotlin
 package com.yourbrand.player.android.app  // Update this line
@@ -128,6 +128,54 @@ cp /path/to/your/banner.png drawable/banner.png
 ```
 
 **Tip:** Use [Icon Kitchen](https://icon.kitchen) to generate all icon densities from one source image.
+
+## Step 3.5: Configure Firebase (Optional)
+
+If you want to use Firebase services (Crashlytics, Analytics, etc.), you need to add your own `google-services.json` configuration file.
+
+### Setting Up Firebase
+
+1. **Create a Firebase project** at [Firebase Console](https://console.firebase.google.com/)
+
+2. **Add an Android app** to your project:
+   - Package name: Use your `applicationId` (e.g., `com.yourbrand.player.android`)
+   - App nickname: Your brand name
+   - Debug signing certificate: Optional (recommended for dev)
+
+3. **Download `google-services.json`** from Firebase Console
+
+4. **Place the file** in your player module:
+   ```bash
+   cp ~/Downloads/google-services.json src/whitelabel-player/google-services.json
+   ```
+
+### Security Warning
+
+**NEVER commit `google-services.json` to public repositories!**
+
+The file contains sensitive credentials including:
+- API keys
+- Project identifiers
+- App identifiers
+
+The `.gitignore` is already configured to exclude this file. If you accidentally commit it:
+1. Remove the file from git history
+2. Rotate your API keys in Firebase Console
+3. Restrict API key usage in Google Cloud Console
+
+### Template Reference
+
+See `google-services.json.template` in this directory for the expected file structure. Replace all `YOUR_*` placeholders with your actual Firebase credentials.
+
+### API Key Restrictions (Recommended)
+
+After setting up Firebase, restrict your API key in [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
+
+1. Find your Firebase API key
+2. Click to edit restrictions
+3. Under "Application restrictions", select "Android apps"
+4. Add your package name and SHA-1 fingerprint
+5. Under "API restrictions", limit to only the APIs you use
 
 ## Step 4: Build and Test
 

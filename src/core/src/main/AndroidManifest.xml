@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Remove AD_ID permission added by Firebase Analytics - not needed for this app -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
 
     <!-- Permissions required by the player -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -16,16 +20,22 @@
         android:name="android.software.leanback"
         android:required="false" />
 
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
     <application>
-        <!-- Application class -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
+        <!-- Disable Google Analytics advertising ID collection (used by Firebase Analytics) -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
 
         <activity
-            android:name=".TvActivity"
+            android:name=".MainActivity"
             android:exported="false"
-            android:launchMode="singleInstance"
             android:screenOrientation="landscape" />
 
         <activity

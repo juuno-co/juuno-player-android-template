@@ -23,7 +23,7 @@
     <string name="APP_NAME" translatable="false">Player</string>
     <string name="PLAYER_URL" translatable="false">https://example.com/player/</string>
     <string name="CLASS_WEBVIEW_ACTIVITY" translatable="false">co.juuno.player.android.app.WebViewActivity</string>
-    <string name="CLASS_TV_ACTIVITY" translatable="false">co.juuno.player.android.app.TvActivity</string>
+    <string name="CLASS_MAIN_ACTIVITY" translatable="false">co.juuno.player.android.app.MainActivity</string>
 
     <!-- Accessibility strings -->
     <string name="accessibility_version_info_description">Device version and IP address</string>

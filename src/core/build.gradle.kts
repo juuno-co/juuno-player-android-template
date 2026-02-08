@@ -5,11 +5,11 @@ plugins {
 
 android {
     namespace = "co.juuno.player.android"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 35
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -17,7 +17,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -54,4 +54,8 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.11.0")
     implementation("com.makeramen:roundedimageview:2.3.0")
     implementation("com.github.harrisonsj:KProgressHUD:1.1")
+
+    // Firebase Crashlytics for crash reporting.
+    implementation("com.google.firebase:firebase-crashlytics-ktx:19.4.3")
+    implementation("com.google.firebase:firebase-analytics-ktx:22.4.0")
 }
