@@ -81,7 +81,7 @@ This logo appears in the center of a black screen for ~400ms when the app launch
 **Location:**
 
 ```
-src/whitelabel-player/src/main/res/drawable/banner.png
+src/whitelabel-player/src/main/res/drawable-xhdpi/banner.png
 ```
 
 **Requirements:**
@@ -118,15 +118,18 @@ Create your brand assets according to the specifications above. You'll need:
 
 ### Step 2: Replace the Files
 
+Start in the example project root. Run the copy commands in a subshell to keep your current directory.
+
 ```bash
-# Navigate to your project
-cd juuno-player-android/src/whitelabel-player/src/main/res
+(
+set -e
+cd src/whitelabel-player/src/main/res
 
 # Replace splash logo
 cp /path/to/your/logo.png drawable/logo_splash.png
 
 # Replace TV banner
-cp /path/to/your/banner.png drawable/banner.png
+cp /path/to/your/banner.png drawable-xhdpi/banner.png
 
 # Replace app icons (all densities)
 cp /path/to/your/icon-48.png mipmap-mdpi/icon.png
@@ -134,6 +137,7 @@ cp /path/to/your/icon-72.png mipmap-hdpi/icon.png
 cp /path/to/your/icon-96.png mipmap-xhdpi/icon.png
 cp /path/to/your/icon-144.png mipmap-xxhdpi/icon.png
 cp /path/to/your/icon-192.png mipmap-xxxhdpi/icon.png
+)
 ```
 
 ### Step 3: Update Colors (Optional)
@@ -144,25 +148,26 @@ Edit `src/whitelabel-player/src/main/res/values/colors.xml`:
 <resources>
     <color name="background_gradient_start">#000000</color>
     <color name="background_gradient_end">#000000</color>
-    <color name="fastlane_background">#YourBrandColor</color>
-    <color name="search_opaque">#YourAccentColor</color>
-    <color name="selected_background">#YourAccentColor</color>
-    <color name="colorPrimary">#YourPrimaryColor</color>
-    <color name="colorPrimaryDark">#YourPrimaryDarkColor</color>
-    <color name="colorAccent">#YourAccentColor</color>
+    <color name="fastlane_background">#2196F3</color>
+    <color name="search_opaque">#03A9F4</color>
+    <color name="selected_background">#03A9F4</color>
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#03A9F4</color>
     <color name="colorBackground">#000000</color>
 </resources>
 ```
 
 ### Step 4: Build and Test
 
+Use a test device without the production app. For an update to an existing installation, follow the [migration checklist](CUSTOMIZATION.md#move-an-existing-app).
+
 ```bash
-# Clean and build
-cd ./src
+cd src
 ./gradlew clean whitelabel-player:assembleDebug
 
 # Install on device
-adb install whitelabel-player/build/outputs/apk/debug/WhiteLabelPlayer-debug-*.apk
+adb install whitelabel-player/build/outputs/apk/debug/*-debug-*.apk
 ```
 
 ---
@@ -264,10 +269,7 @@ After replacing assets, verify:
 
 **Solution:**
 
-1. Uninstall the old app completely
-2. Rebuild with new assets
-3. Reinstall the app
-4. Sometimes requires device restart
+Check the icon files for every density. Rebuild and install an update with the same signing certificate. Restart the test device to refresh the launcher. Keep the app installed so you can verify that pairing survives the update.
 
 ---
 

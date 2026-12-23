@@ -6,19 +6,24 @@ pluginManagement {
     }
 }
 
+val playerRepository = providers.gradleProperty("playerRepository").get()
+val playerCatalogVersion = providers.gradleProperty("playerCatalogVersion").get()
+
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        exclusiveContent {
+            forRepository { maven { url = uri(playerRepository) } }
+            filter { includeGroup("co.juuno") }
+        }
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
     }
+    versionCatalogs {
+        create("libs") { from("co.juuno:player-catalog:$playerCatalogVersion") }
+    }
 }
 
 rootProject.name = "AndroidPlayerTemplate"
-
-// Core library module (shared player functionality)
-include(":core")
-
-// Example player app (customize this for your brand)
 include(":whitelabel-player")
+project(":whitelabel-player").buildFileName = "../player/build.gradle.kts"

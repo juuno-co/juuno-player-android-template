@@ -1,25 +1,15 @@
-*.iml
-.gradle
-/local.properties
+.gradle/
 .idea/
-.claude/settings.local.json
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+.kotlin/
+build/
 release/
-src/core/build
-src/whitelabel-player/build
-
-# Firebase configuration (add your own, DO NOT commit real credentials)
-**/google-services.json
+*.iml
+local.properties
 google-services.json
-**/GoogleService-Info.plist
-
-# Signing keys and credentials
+keystore.properties
 *.keystore
 *.jks
-release.properties
+*.p12
+*.pepk
 .env
+.DS_Store
