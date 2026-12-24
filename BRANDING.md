@@ -59,20 +59,20 @@ src/whitelabel-player/src/main/res/drawable/logo_splash.png
 
 - **Format:** PNG with transparency
 - **Size:** 512x512 px
-- **Background:** Transparent (will be shown on black background)
+- **Background:** Transparent (shown on `colorBackground`, black in the example)
 - **Content:** Your brand logo
 - **Style:** Simple and bold - displays briefly on launch
 
 **Design Guidelines:**
 
-- Design for black background (app uses dark splash screen)
-- Use high contrast - white or bright colors work best
+- Design for your `colorBackground`, which fills the screen behind the logo
+- Use a logo that contrasts with that colour
 - Keep it centered and simple
 - Avoid small details - will be viewed briefly
 - File size should be < 100 KB
 
 **Usage:**
-This logo appears in the center of a black screen for ~400ms when the app launches. It's the user's first impression of your brand.
+This logo appears in the center of a `colorBackground` screen from the moment the app opens until the player takes over. On Android 5, and on Android 12 and later, it appears once the app has started. It's the user's first impression of your brand.
 
 ---
 
@@ -212,7 +212,7 @@ adb install whitelabel-player/build/outputs/apk/debug/*-debug-*.apk
 
 - Design at 512x512 or larger
 - Export with transparency
-- Test on black background
+- Test on your `colorBackground`
 - Optimize file size (use "Save for Web" or similar)
 
 **For TV Banner:**
